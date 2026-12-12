@@ -1,0 +1,36 @@
+name: Offline pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sample-and-tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    env:
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: ${{ github.workspace }}/outputs/matplotlib-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements-lock.txt
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+      - name: End-to-end offline sample
+        run: python scripts/run_demo.py
+      - name: Check published files and dissertation hashes
+        run: python scripts/check_publication.py

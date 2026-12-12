@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the dissertation and, when using the research data, the separately archived dataset."
+type: software
+title: "Ethereum Governance Network Analysis"
+authors:
+  - family-names: Plawat
+    given-names: Rishi
+repository-code: "https://github.com/rishiplawat/ethereum-governance-network-analysis"
+url: "https://github.com/rishiplawat/ethereum-governance-network-analysis"
+preferred-citation:
+  type: thesis
+  title: "Decentralisation in Practice: A Network Analysis of Ethereum Governance"
+  authors:
+    - family-names: Plawat
+      given-names: Rishi
+  year: 2026
+  institution:
+    name: "University of Edinburgh, School of Informatics"
+  url: "https://github.com/rishiplawat/ethereum-governance-network-analysis/blob/main/docs/dissertation.pdf"
+references:
+  - type: data
+    title: "Ethereum Governance Discussion and Proposal Database for EIP/ERC Research, 2015-10-27 to 2026-02-12"
+    authors:
+      - family-names: Plawat
+        given-names: Rishi
+    doi: "10.5281/zenodo.19685126"
+    year: 2026
+    url: "https://zenodo.org/records/19685126"

@@ -1,0 +1,47 @@
+{
+  "source": "../dissertation.pdf",
+  "source_sha256": "272cffd1d16888882019367a7de22fc2ab425b49cc19cda6e3b96dc98e3e8ac5",
+  "method": "Embedded raster images extracted directly from the final PDF; no chart regeneration or restyling.",
+  "figures": [
+    {
+      "file": "fig-4-3-participation-concentration.png",
+      "figure": "4.3",
+      "pdf_page": 29,
+      "printed_page": 23,
+      "image_xref": 63,
+      "width": 2118,
+      "height": 1406,
+      "sha256": "ad2d2fe52d44a3bd8cddc99f8bed2238938a4ed98b0b275595125d61f1b6d9e5"
+    },
+    {
+      "file": "fig-4-5-community-sizes.png",
+      "figure": "4.5",
+      "pdf_page": 32,
+      "printed_page": 26,
+      "image_xref": 73,
+      "width": 1984,
+      "height": 1497,
+      "sha256": "1cfcd8797dd63bf8a8093933967058bde4de15431c077c561c5711b685e59ae5"
+    },
+    {
+      "file": "fig-4-6-domain-overlap.png",
+      "figure": "4.6",
+      "pdf_page": 34,
+      "printed_page": 28,
+      "image_xref": 79,
+      "width": 1604,
+      "height": 1343,
+      "sha256": "1b92dd5f6510aeb350195bddc0dec99f816269abc68d67b4772243f625137d3c"
+    },
+    {
+      "file": "fig-4-8-inequality-over-time.png",
+      "figure": "4.8",
+      "pdf_page": 36,
+      "printed_page": 30,
+      "image_xref": 87,
+      "width": 2141,
+      "height": 1359,
+      "sha256": "87758708db9c4c6b540652f29a75e67ad86a8902725bdefad97f46b2495c61e3"
+    }
+  ]
+}
