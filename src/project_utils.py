@@ -6,6 +6,7 @@ import os
 import re
 import sqlite3
 import subprocess
+from contextlib import closing
 from hashlib import sha256
 from datetime import datetime, timezone
 from pathlib import Path
@@ -62,7 +63,7 @@ def create_timestamped_backup(db_path: Path, actor: str) -> Optional[Path]:
     safe_actor = re.sub(r"[^A-Za-z0-9_.-]", "_", actor.strip() or "script")
     backup_path = BACKUP_DIR / f"{db_path.stem}_{safe_actor}_{timestamp}.db"
     # SQLite's backup API also captures committed pages still in a WAL file.
-    with connect_ro(db_path) as source, sqlite3.connect(backup_path) as target:
+    with closing(connect_ro(db_path)) as source, closing(sqlite3.connect(backup_path)) as target:
         source.backup(target)
     return backup_path
 

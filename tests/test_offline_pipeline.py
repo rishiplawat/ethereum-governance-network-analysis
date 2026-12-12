@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
@@ -40,7 +41,7 @@ class OfflinePipelineTests(unittest.TestCase):
         self.assertEqual(self.summary["counts"]["users"], 10)
         self.assertEqual(self.summary["counts"]["posts"], 30)
         self.assertEqual(self.summary["fixture_http_requests"], 8)
-        with connect_ro(self.db) as conn:
+        with closing(connect_ro(self.db)) as conn:
             self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM discussion_targets WHERE reachability_status != 'done'").fetchone()[0], 0)
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM interactions WHERE source_user_pk=target_user_pk").fetchone()[0], 0)
@@ -49,7 +50,7 @@ class OfflinePipelineTests(unittest.TestCase):
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM interactions WHERE platform='github'").fetchone()[0], 0)
 
     def test_actor_fields_are_pseudonymised(self):
-        with connect_ro(self.db) as conn:
+        with closing(connect_ro(self.db)) as conn:
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM users WHERE username_raw IS NOT NULL OR username_norm IS NOT NULL").fetchone()[0], 0)
             pids = [row[0] for row in conn.execute("SELECT username_pid FROM users")]
             self.assertTrue(all(pid.startswith("usr_") and len(pid) == 20 for pid in pids))
@@ -99,7 +100,7 @@ class OfflinePipelineTests(unittest.TestCase):
         subprocess.run([sys.executable, str(ROOT / "src/build_database.py"), "--db-path", str(db),
                         "--eip-glob", str(SAMPLE / "EIPS/*.md"), "--erc-glob", str(SAMPLE / "ERCS/*.md"),
                         "--append", "--skip-backup"], env=env, check=True, capture_output=True)
-        with connect_ro(db) as conn:
+        with closing(connect_ro(db)) as conn:
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM threads").fetchone()[0], 4)
             self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
 

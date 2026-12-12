@@ -3,6 +3,7 @@ from __future__ import annotations
 import sqlite3
 import sys
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -19,7 +20,7 @@ class ExactPidLinkTests(unittest.TestCase):
             self.assertEqual(normalize_pid(value), "")
 
     def test_only_valid_matching_pids_are_eligible(self):
-        with sqlite3.connect(":memory:") as conn:
+        with closing(sqlite3.connect(":memory:")) as conn:
             apply_schema_v1(conn)
             conn.execute("INSERT INTO proposals(proposal_number) VALUES (1)")
             conn.executemany("INSERT INTO users(platform,user_platform_id,username_pid) VALUES ('github',?,?)",
@@ -29,7 +30,7 @@ class ExactPidLinkTests(unittest.TestCase):
             self.assertEqual(fetch_user_pids(conn) & fetch_author_pids(conn), {"usr_ABCDEFGHIJKLMNOP"})
 
     def test_link_upsert_is_idempotent(self):
-        with sqlite3.connect(":memory:") as conn:
+        with closing(sqlite3.connect(":memory:")) as conn:
             apply_schema_v1(conn)
             conn.execute("INSERT INTO identities(canonical_name) VALUES ('usr_ABCDEFGHIJKLMNOP')")
             pid = "usr_ABCDEFGHIJKLMNOP"

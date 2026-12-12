@@ -21,7 +21,8 @@ rewrite or replace the earlier private repository.
 ## Small implementation fixes
 
 - Database backups use SQLite's backup API, including committed WAL pages, and
-  microsecond filenames to reduce collisions.
+  microsecond filenames to reduce collisions. Backup connections are closed
+  explicitly to avoid Windows file-handle leaks.
 - Read-only connections use properly escaped file URIs, including paths with
   spaces and `#` characters.
 - Proposal ingestion rejects wholly unmatched input globs before changing a
