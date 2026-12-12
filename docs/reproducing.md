@@ -209,3 +209,11 @@ python scripts/extract_dissertation_figures.py --check
 assets, data dumps, common credential patterns, machine-specific paths, oversized
 files, and mismatched figure/PDF hashes. It is a targeted check, not a guarantee
 that arbitrary text cannot contain sensitive data.
+
+## Optional GitHub Actions
+
+[`ci-workflow.yml`](ci-workflow.yml) is a ready-to-use configuration for testing
+Python 3.11/3.12 on Linux and Windows. Hosted CI is not currently enabled: the
+publishing token lacked GitHub's additional `workflow` scope. To enable it after
+granting that permission, copy the template to `.github/workflows/ci.yml` and
+commit it. This permission is not needed to run any local command above.

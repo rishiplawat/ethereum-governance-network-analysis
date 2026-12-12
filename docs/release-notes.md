@@ -11,7 +11,7 @@ rewrite or replace the earlier private repository.
   findings, limitations, and a runnable entry point.
 - Pinned direct/runtime dependency lists, a synthetic dataset, and an offline
   pipeline that exercises the production parser and collectors.
-- Regression tests and CI for the supported sample; obsolete tests that imported
+- Regression tests and a CI workflow template for the supported sample; obsolete tests that imported
   removed heuristic identity functions were replaced with exact-PID tests.
 - The submitted dissertation PDF and four images extracted directly from it,
   with page references and SHA-256 provenance.
@@ -48,3 +48,8 @@ for invented actors only.
 The source remains research software. The tests validate selected ingestion,
 storage, and classification behaviours; they do not establish that every
 historical analysis or statistical interpretation is correct.
+
+The workflow is stored at `docs/ci-workflow.yml`. GitHub rejected the initial
+workflow upload because the active OAuth token lacked `workflow` scope, so
+hosted CI is not enabled in this export. The local tests and offline demo were
+validated in a fresh checkout with only the pinned runtime dependencies.
